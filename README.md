@@ -1,56 +1,77 @@
-## GridMM: Grid Memory Map for Vision-and-Language Navigation
+## UAV_GridMM
 
-#### Zihan Wang, Xiangyang Li, Jiahao Yang, Yeqi Liu and Shuqiang Jiang
+This repository is a lightweight, Git-friendly discrete-environment VLN fork derived from **[GridMM: Grid Memory Map for Vision-and-Language Navigation](https://arxiv.org/abs/2307.12907)**.
 
-This repository is the official implementation of **[GridMM: Grid Memory Map for Vision-and-Language Navigation](https://arxiv.org/abs/2307.12907).**
+It currently focuses on the discrete VLN pipeline and keeps the main code needed for:
 
->Vision-and-language navigation (VLN) enables the agent to navigate to a remote location following the natural language instruction in 3D environments. To represent the previously visited environment, most approaches for VLN implement memory using recurrent states, topological maps, or top-down semantic maps. In contrast to these approaches, we build the top-down egocentric and dynamically growing Grid Memory Map (i.e., GridMM) to structure the visited environment. From a global perspective, historical observations are projected into a unified grid map in a top-down view, which can better represent the spatial relations of the environment. From a local perspective, we further propose an instruction relevance aggregation method to capture fine-grained visual clues in each grid region. Extensive experiments are conducted on both the REVERIE, R2R, SOON datasets in the discrete environments, and the R2R-CE dataset in the continuous environments, showing the superiority of our proposed method.
+- `R2R`
+- `REVERIE`
+- `SOON`
+- `RXR`
+
+The repository mainly includes:
+
+- `map_nav_src/` for navigation training and evaluation
+- `pretrain_src/` for pretraining
+- `preprocess/` for feature and metadata preprocessing
+
+To keep the repository suitable for Git hosting, large datasets, pretrained weights, logs, and other bulky assets are not included in version control.
 
 ![image](https://github.com/MrZihan/GridMM/blob/main/demo.gif)
 
+## Origin
+
+The original GridMM paper and implementation were proposed by:
+
+`Zihan Wang, Xiangyang Li, Jiahao Yang, Yeqi Liu and Shuqiang Jiang`
+
+If you use the GridMM method in research, please cite the original paper.
 
 ## Requirements
 
-1. Install Matterport3D simulator for `R2R`, `REVERIE` and `SOON`: follow instructions [here](https://github.com/peteanderson80/Matterport3DSimulator).
-```
+1. Install Matterport3D Simulator for discrete-environment tasks such as `R2R`, `REVERIE`, and `SOON` by following the instructions from [Matterport3DSimulator](https://github.com/peteanderson80/Matterport3DSimulator).
+
+```bash
 export PYTHONPATH=Matterport3DSimulator/build:$PYTHONPATH
 ```
 
-2. Install requirements:
-```setup
-conda create --name GridMM python=3.8.0
-conda activate GridMM
+2. Install Python dependencies:
+
+```bash
+conda create --name gridmm python=3.8.0
+conda activate gridmm
 pip install -r requirements.txt
 ```
 
-3. Download annotations, preprocessed features, and trained models from [Baidu Netdisk](https://pan.baidu.com/s/1jRshMRNAhIx4VtCT0Lw1DA?pwd=beya).
-
-4. Install Habitat simulator for `R2R-CE`: follow instructions [here](https://github.com/YicongHong/Discrete-Continuous-VLN) and [here](https://github.com/jacobkrantz/VLN-CE).
-
+3. Prepare the required annotations, features, pretrained weights, and simulator assets separately. This repository does not bundle datasets.
 
 ## Pretraining
 
-Combine behavior cloning and auxiliary proxy tasks in pretraining:
-```pretrain
+```bash
 cd pretrain_src
-bash run_r2r.sh # (run_reverie.sh, run_soon.sh)
+bash run_r2r.sh
 ```
 
-## Fine-tuning & Evaluation for `R2R`, `REVERIE` and `SOON`
+You can switch to other task scripts such as `run_reverie.sh`, `run_soon.sh`, or `run_rxr.sh` as needed.
 
-Use pseudo interative demonstrator to fine-tune the model:
-```finetune
+## Fine-tuning and Evaluation
+
+```bash
 cd map_nav_src
-bash scripts/run_r2r.sh # (run_reverie.sh, run_soon.sh)
+bash scripts/run_r2r.sh
 ```
 
-## Fine-tuning & Evaluation for `R2R-CE`
+You can similarly use:
 
-Use pseudo interative demonstrator to fine-tune the model:
-```finetune
-cd VLN_CE
-bash run_GridMap.bash  # Currently, this code only supports evaluation with a single GPU.
-```
+- `scripts/run_reverie.sh`
+- `scripts/run_soon.sh`
+- `scripts/run_rxr.sh`
+
+## Notes
+
+- This repository is organized around the discrete VLN workflow.
+- Continuous-environment code such as `VLN_CE` is intentionally not included in this copy.
+- If you need to run experiments locally, make sure your dataset and feature paths are prepared outside the Git repository.
 
 ## Citation
 
@@ -62,7 +83,8 @@ bash run_GridMap.bash  # Currently, this code only supports evaluation with a si
   pages={15625--15636},
   year={2023}
 }
-  ```
+```
 
 ## Acknowledgments
-Our code is based on [VLN-DUET](https://github.com/cshizhe/VLN-DUET) and [CWP](https://github.com/YicongHong/Discrete-Continuous-VLN). Thanks for their great works!
+
+This codebase is derived from the original GridMM project and builds on prior open-source VLN efforts, especially [VLN-DUET](https://github.com/cshizhe/VLN-DUET).
