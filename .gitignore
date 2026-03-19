@@ -1,0 +1,14 @@
+data/
+datasets/
+VLN_CE/
+.external/
+record.txt
+
+__pycache__/
+*.pyc
+*.pyo
+
+logs/
+*.log
+
+.DS_Store
